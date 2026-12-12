@@ -29,7 +29,7 @@ for (const [key, lang, name] of languages) {
   const alternates = languages.map(([code, tag]) =>
     `<link rel="alternate" hreflang="${tag}" href="${origin}${folder(code)}">`
   ).join('\n  ');
-  const data = {
+  const data = { noticeTitle: {"zh": "使用条款与隐私说明", "fz": "使用條款與隱私說明", "en": "Terms and privacy", "ja": "利用規約とプライバシー", "ko": "이용약관 및 개인정보 처리 안내", "de": "Nutzungsbedingungen und Datenschutz", "fr": "Conditions et confidentialité", "it": "Condizioni e privacy"}[key],
     lang, localeName: name, languageList, alternates, canonical: origin + folder(key), localPath: folder(key),
     dictionary: JSON.stringify(strings).replaceAll('<','\\u003c'),
     campuses: ['siping','jiading'].map(code => `<option value="${code}">${escape(strings[code])}</option>`).join(''),
