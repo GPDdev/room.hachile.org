@@ -101,7 +101,7 @@
   "note": "The timetable covers some courses only. An unlisted class, exam or room booking may still occupy the room. Check the campus portal or the door before settling in.",
   "range": "Course data from {start} to {end}, updated {updated}.",
   "rules": "Opening hours are a guide. Holiday, exam and on-site notices take priority. Library seats may require a reservation.",
-  "privacy": "Reports and ratings are anonymous. This browser stores bookmarks and keys for editing or withdrawing your entries. Clearing site data removes them.",
+  "privacy": "Reports and ratings are anonymous. Clearing browser data erases guest bookmarks and the local keys for changing or withdrawing entries. Connecting UniGun syncs only bookmarked space IDs. You can import local bookmarks manually.",
   "reserveNote": "Monthly reservation required for research seats. Use the south exit after 22:30.",
   "portal": "Campus classroom service",
   "seatsLink": "Library reservations",

@@ -101,7 +101,7 @@
   "note": "Der Stundenplan erfasst nur einen Teil der Kurse. Weitere Kurse, Prüfungen oder Reservierungen können den Raum belegen. Prüfe vor dem Lernen das Campusportal oder den Aushang an der Tür.",
   "range": "Kursdaten vom {start} bis {end}, aktualisiert am {updated}.",
   "rules": "Die Öffnungszeiten dienen zur Orientierung. Hinweise zu Feiertagen, Prüfungen oder vor Ort haben Vorrang. Bibliotheksplätze sind teils reservierungspflichtig.",
-  "privacy": "Meldungen und Bewertungen sind anonym. Dieser Browser speichert Favoriten und Schlüssel zum Bearbeiten oder Zurückziehen deiner Beiträge. Beim Löschen der Websitedaten gehen sie verloren.",
+  "privacy": "Meldungen und Bewertungen sind anonym. Beim Löschen der Browserdaten gehen lokale Favoriten und die Schlüssel zum Bearbeiten und Zurückziehen verloren. UniGun synchronisiert nur die IDs der gespeicherten Räume. Bestehende Favoriten kannst du manuell importieren.",
   "reserveNote": "Forschungsplätze erfordern eine monatliche Reservierung. Nutze nach 22:30 Uhr den Südausgang.",
   "portal": "Raumsuche im Campusportal",
   "seatsLink": "Bibliotheksplätze buchen",

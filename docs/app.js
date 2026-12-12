@@ -2,6 +2,7 @@ import { rooms, sources } from './rooms.js';
 import { icon } from './icons.js';
 import { timeLabel, minutes, defaultQuery, shanghaiNow, nextDay, teachingDay, scheduleFor, freshReport } from './schedule.js';
 import { fetchReports, read, write, submit, scores, statuses } from './feedback.js';
+import { mountUniGun } from './unigun.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -26,7 +27,7 @@ let records = {};
 let failed = false;
 let pending = false;
 let refreshIndex = 0;
-const saved = new Set(read('saved').ids || []);
+let saved;
 
 function notify(text) {
   clearTimeout(toastTimer);
@@ -329,15 +330,6 @@ async function send(remove) {
   }
 }
 
-function toggleSaved(r) {
-  const removing = saved.has(r.id);
-  if (removing) saved.delete(r.id);
-  else saved.add(r.id);
-  try { write('saved',{ids:[...saved]}); }
-  catch { notify(t.storage); }
-  render();
-}
-
 $('#finder').onsubmit = e => { e.preventDefault(); applyQuery(); };
 $('#campus').onchange = updateBuildings;
 $('#time').ontoggle = () => { $('[data-time="now"]').disabled = shanghaiNow().minute >= 1380; };
@@ -377,7 +369,7 @@ document.addEventListener('click', e => {
   switch (d.action) {
     case 'back': tab = 'find'; reset(); break;
     case 'reset': reset(); break;
-    case 'save': toggleSaved(r); break;
+    case 'save': account.toggle(r.id); break;
     case 'detail': details(r); break;
     case 'help': help(); break;
     case 'close': panel.close(); break;
@@ -390,6 +382,17 @@ document.addEventListener('click', e => {
 
 fillForm(query,true);
 $('#keyword').value = (params.get('q') || '').slice(0,80);
+const account = mountUniGun({
+  site: 'room', root: $('#unigun'), lang: language === 'zh-Hant' ? 'fz' : language,
+  read: () => read('saved').ids,
+  write: ids => write('saved', { ids }),
+  valid: id => byId.has(id),
+  onChange(ids) {
+    const initial = !saved;
+    saved = ids;
+    if (!initial) render();
+  }
+});
 applyQuery();
 loadTimetable();
 refresh();

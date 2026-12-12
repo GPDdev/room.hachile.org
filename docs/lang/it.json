@@ -101,7 +101,7 @@
   "note": "L’orario copre solo parte delle lezioni. Un’aula potrebbe essere occupata per una lezione, un esame o una prenotazione non riportati. Prima di sederti, controlla il portale del campus o gli avvisi sulla porta.",
   "range": "Lezioni dal {start} al {end}, aggiornate il {updated}.",
   "rules": "Gli orari sono indicativi. Fanno fede gli avvisi sul posto e quelli per le festività e gli esami. Alcuni posti in biblioteca richiedono una prenotazione.",
-  "privacy": "Segnalazioni e voti sono anonimi. Il browser conserva i preferiti e le chiavi per modificare o ritirare i tuoi contributi. Se cancelli i dati del sito, perderai entrambi.",
+  "privacy": "Segnalazioni e voti sono anonimi. Cancellando i dati del browser perdi i preferiti locali e le chiavi per modificare o ritirare i tuoi contributi. UniGun sincronizza solo gli identificativi degli spazi preferiti. Puoi importare i preferiti locali manualmente.",
   "reserveNote": "I posti per la ricerca si prenotano su base mensile. Dopo le 22:30 usa l’uscita sud.",
   "portal": "Aule sul portale del campus",
   "seatsLink": "Prenota in biblioteca",

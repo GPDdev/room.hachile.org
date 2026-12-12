@@ -101,7 +101,7 @@
   "note": "Le planning ne couvre qu’une partie des cours. Une salle peut être occupée par un cours, un examen ou une réservation non indiqués. Consultez le portail du campus ou l’affichage à la porte avant de vous installer.",
   "range": "Cours du {start} au {end}, mise à jour le {updated}.",
   "rules": "Les horaires sont indicatifs. Les avis sur place et les horaires de vacances ou d’examens priment. Certaines places en bibliothèque sont sur réservation.",
-  "privacy": "Les avis et signalements sont anonymes. Ce navigateur conserve vos favoris et les clés permettant de modifier ou de retirer vos contributions. Effacer les données du site les supprime.",
+  "privacy": "Les signalements et les notes sont anonymes. Effacer les données du navigateur supprime les favoris locaux et les clés nécessaires pour modifier ou retirer vos contributions. UniGun synchronise uniquement les identifiants des espaces favoris. Vous pouvez importer vos favoris locaux manuellement.",
   "reserveNote": "Les places de recherche se réservent au mois. Après 22 h 30, empruntez la sortie sud.",
   "portal": "Salles sur le portail du campus",
   "seatsLink": "Réserver en bibliothèque",

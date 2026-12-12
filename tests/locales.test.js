@@ -13,12 +13,16 @@ test('each locale points to all eight local paths and carries its own translatio
     const dict = JSON.parse(read('lang/' + code + '.json'));
     const data = page.match(/<script id="i18n" type="application\/json">(.+)<\/script>/)[1];
     assert.deepEqual(JSON.parse(data),dict);
+    assert.ok(page.includes('id="unigun"'));
+    assert.match(dict.privacy, /UniGun/);
+    assert.ok(page.includes('href="./terms.html"'));
+    assert.match(read(folder(code).slice(1) + 'terms.html'), /UniGun/);
     assert.equal(page.match(/aria-current="page"/g).length,1);
     for (const [id,tag] of Object.entries(locales)) {
       assert.ok(page.includes('<a href="' + folder(id) + '" lang="' + tag + '"'));
     }
     for (const [,href] of page.matchAll(/<a href="([^"]+)"/g)) {
-      assert.ok(Object.keys(locales).map(folder).includes(href));
+      assert.ok(href === './terms.html' || Object.keys(locales).map(folder).includes(href));
     }
   }
 });
