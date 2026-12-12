@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tongji-room-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "room-api.hachile.org", "custom_domain": true }],
+  "vars": { "SITE_ORIGIN": "https://room.hachile.org" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "tongji-room",
+    "database_id": "ce4892b2-b5e9-406e-bafa-09cad7b3343c",
+    "migrations_dir": "worker/migrations"
+  }],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "482731", "simple": { "limit": 24, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 * * * *"] }
+}

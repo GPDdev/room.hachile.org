@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{{name}} | {{title}}</title>
+  <meta name="description" content="{{subtitle}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{alternates}}
+  <link rel="alternate" hreflang="x-default" href="https://room.hachile.org/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/campus.webp" as="image">
+  <link rel="stylesheet" href="/style.css">
+  <script id="i18n" type="application/json">{{dictionary}}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap header">
+      <a href="{{localPath}}" class="brand"><img src="/assets/mark.svg" height="39" width="39" alt="">{{name}}</a>
+      <nav aria-label="{{name}}" id="nav">
+        <button data-tab="find" aria-pressed="true">{{icon:compass}}{{find}}</button>
+        <button data-tab="saved" aria-pressed="false">{{icon:bookmark}}{{saved}}</button>
+        <button data-tab="mine" aria-pressed="false">{{icon:star}}{{mine}}</button>
+      </nav>
+      <div class="utilities">
+        <button data-action="help" aria-label="{{help}}">{{icon:help}}<span>{{help}}</span></button>
+        <details class="dropdown" id="language">
+          <summary aria-label="{{language}}">{{icon:globe}}<span>{{localeName}}</span>{{icon:down}}</summary>
+          <div class="popup languages">{{languageList}}</div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap welcome">
+        <h1>{{title}}</h1>
+        <p>{{subtitle}}</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <form id="finder" novalidate>
+        <label class="field">{{icon:pin}}<span><small>{{campus}}</small>
+          <select name="campus" id="campus" aria-label="{{campus}}"><option value="">{{allCampus}}</option>{{campuses}}</select>
+        </span>{{icon:down}}</label>
+        <label class="field">{{icon:building}}<span><small>{{building}}</small>
+          <select name="building" id="building" aria-label="{{building}}"><option value="">{{allBuilding}}</option>{{buildings}}</select>
+        </span>{{icon:down}}</label>
+        <label class="field date-field">{{icon:calendar}}<span><small>{{date}}</small><strong id="date-label"></strong></span>
+          {{icon:down}}<input type="date" id="day" name="day" required aria-label="{{date}}">
+        </label>
+        <details id="time" class="dropdown">
+          <summary class="field">{{icon:clock}}<span><small>{{time}}</small><strong id="time-label"></strong></span>{{icon:down}}</summary>
+          <div class="popup time-popup">
+            <div class="times">
+              <label>{{start}}<input type="time" id="from" required></label>
+              <label>{{end}}<input type="time" id="to" required></label>
+            </div>
+            <div id="presets">
+              <button type="button" data-time="morning">{{morning}}</button><button type="button" data-time="afternoon">{{afternoon}}</button>
+              <button type="button" data-time="evening">{{evening}}</button><button type="button" data-time="now">{{now}}</button>
+            </div>
+            <p id="invalid" role="alert" hidden>{{badTime}}</p>
+            <button type="button" class="primary" id="confirm-time">{{done}}</button>
+          </div>
+        </details>
+        <button type="submit" class="primary search-button">{{icon:search}}{{search}}</button>
+      </form>
+      <section class="results" id="results">
+        <div class="section-head">
+          <div class="heading"><h2 id="section-title">{{spaces}}</h2><span id="count" aria-live="polite">{{loading}}</span></div>
+          <div class="controls">
+            <label class="keyword">{{icon:search}}<input type="search" id="keyword" autocomplete="off" maxlength="80" aria-label="{{searchHint}}" placeholder="{{searchHint}}"></label>
+            <div class="views"><button aria-label="{{grid}}" title="{{grid}}" data-view="grid" aria-pressed="true">{{icon:grid}}</button><button aria-label="{{list}}" title="{{list}}" data-view="list" aria-pressed="false">{{icon:list}}</button></div>
+          </div>
+        </div>
+        <div class="filters">
+          <div id="filters">
+            <button data-filter="all" aria-pressed="true">{{all}}</button>
+            <button data-filter="free" aria-pressed="false">{{free}}</button>
+            <button data-filter="seats" aria-pressed="false">{{seats}}</button>
+            <button data-filter="library" aria-pressed="false">{{library}}</button>
+            <button data-filter="daylong" aria-pressed="false">{{daylong}}</button>
+          </div>
+          <button class="reset" data-action="reset">{{icon:refresh}}{{reset}}</button>
+        </div>
+        <div id="warnings" role="status"></div>
+        <div id="cards" class="cards" aria-busy="true"></div>
+        <div class="after"><button class="soft" id="more" hidden>{{more}}{{icon:down}}</button></div>
+      </section>
+      <footer><span>{{icon:info}}{{notice}}</span><button data-action="help">{{sources}}</button></footer>
+    </div>
+  </main>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
